@@ -50,5 +50,5 @@ Tag v0.1.5 and let .github/workflows/release.yml publish to npm; keep CHANGELOG.
 
 ## Editing this file
 
-Keep it under 120 lines and 8 KB. Add rules only when they are stable and verified against this checkout.
+Keep this file short and stable. Add rules only when they are verified against this checkout.
 Update the Commands section when package.json scripts change.
