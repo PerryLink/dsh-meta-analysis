@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-meta-analysis-hero-zh-light.webp" width="100%" alt="dsh-meta-analysis 配图：三项研究 A 0.2、B 0.4、C 0.6（SE 均为 0.1）合并为固定效应 0.400（SE 0.0577）与 DerSimonian–Laird 随机效应 0.400（SE 0.1155），Q = 8、I² = 75.0%、τ² = 0.030 标记为 warn；右侧是三条真实警告与三行森林图数据，下方是 k = 3 < 10 时 Egger 不运行，以及“算术可手工复核”的说明">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-zh-light.webp" width="100%" alt="dsh-meta-analysis 配图：三项研究 A 0.2、B 0.4、C 0.6（SE 均为 0.1）合并为固定效应 0.400（SE 0.0577）与 DerSimonian–Laird 随机效应 0.400（SE 0.1155），Q = 8、I² = 75.0%、τ² = 0.030 标记为 warn；右侧是三条真实警告与三行森林图数据，下方是 k = 3 < 10 时 Egger 不运行，以及“算术可手工复核”的说明">
 </picture>
 
 # dsh-meta-analysis
@@ -29,8 +29,8 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis 结构图：同一分析尺度上的研究输入经固定效应与 DerSimonian–Laird 随机效应合并，得到 Q / df / pQ / I² / τ² 与森林图数据，再渲染为 markdown、SARIF 2.1.0 与森林图；Egger 仅在 k ≥ 10 时运行，且只是筛查辅助手段，不是发表偏倚的证据">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis 结构图：同一分析尺度上的研究输入经固定效应与 DerSimonian–Laird 随机效应合并，得到 Q / df / pQ / I² / τ² 与森林图数据，再渲染为 markdown、SARIF 2.1.0 与森林图；Egger 仅在 k ≥ 10 时运行，且只是筛查辅助手段，不是发表偏倚的证据">
 </picture>
 
 *结构：输入 → 合并 → 报告；`result`、`markdown`、`sarif` 是三条输出，`level` 取 0.95 以外的值也会如实生效。图内只有工具名与字段名，五语共用同一张结构图。*
@@ -105,7 +105,7 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 
 ## 评测
 
-![dsh-meta-analysis 基准评测：20 组冻结合成元分析用例的真实运行 —— 20/20 全部通过，合并效应最大绝对误差 1.110e-16，Q 为 8.527e-14，I² 为 2.220e-16](docs/assets/dsh-meta-analysis-demo.gif)
+![dsh-meta-analysis 基准评测：20 组冻结合成元分析用例的真实运行 —— 20/20 全部通过，合并效应最大绝对误差 1.110e-16，Q 为 8.527e-14，I² 为 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *动图是基准适配器的真实 stdout（冻结用例、不联网；2026-11-21 复跑）。期望值来自生成器独立的闭式实现，不是插件输出。*
 

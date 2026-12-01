@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-hero-en-dark.webp">
-  <img src="docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: तीन अध्ययन A 0.2, B 0.4 और C 0.6 (प्रत्येक SE 0.1) एक निश्चित-प्रभाव 0.400 (SE 0.0577) और DerSimonian–Laird यादृच्छिक-प्रभाव 0.400 (SE 0.1155) में संयोजित, Q = 8, I² = 75.0% और τ² = 0.030 के साथ warn चिह्नित; दाईं ओर तीन वास्तविक चेतावनियाँ और forest plot की तीन पंक्तियाँ, नीचे k = 3 < 10 पर Egger का प्रवेश-द्वार और यह टिप्पणी कि अंकगणित हाथ से जाँचा जा सकता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: तीन अध्ययन A 0.2, B 0.4 और C 0.6 (प्रत्येक SE 0.1) एक निश्चित-प्रभाव 0.400 (SE 0.0577) और DerSimonian–Laird यादृच्छिक-प्रभाव 0.400 (SE 0.1155) में संयोजित, Q = 8, I² = 75.0% और τ² = 0.030 के साथ warn चिह्नित; दाईं ओर तीन वास्तविक चेतावनियाँ और forest plot की तीन पंक्तियाँ, नीचे k = 3 < 10 पर Egger का प्रवेश-द्वार और यह टिप्पणी कि अंकगणित हाथ से जाँचा जा सकता है">
 </picture>
 
 # dsh-meta-analysis
@@ -29,8 +29,8 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis संरचना: एक ही विश्लेषण-पैमाने के अध्ययन निश्चित-प्रभाव और DerSimonian–Laird यादृच्छिक-प्रभाव संयोजन से गुज़रते हैं, Q / df / pQ / I² / τ² और forest plot पंक्तियाँ देते हैं, और markdown, SARIF 2.1.0 तथा forest plot डेटा के रूप में रेंडर होते हैं; Egger केवल k ≥ 10 पर चलता है और स्क्रीनिंग सहायता है, प्रकाशन-पूर्वाग्रह का प्रमाण नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis संरचना: एक ही विश्लेषण-पैमाने के अध्ययन निश्चित-प्रभाव और DerSimonian–Laird यादृच्छिक-प्रभाव संयोजन से गुज़रते हैं, Q / df / pQ / I² / τ² और forest plot पंक्तियाँ देते हैं, और markdown, SARIF 2.1.0 तथा forest plot डेटा के रूप में रेंडर होते हैं; Egger केवल k ≥ 10 पर चलता है और स्क्रीनिंग सहायता है, प्रकाशन-पूर्वाग्रह का प्रमाण नहीं">
 </picture>
 
 *संरचना: इनपुट → संयोजन → रिपोर्ट; `result`, `markdown` और `sarif` तीन आउटपुट हैं, और 0.95 से भिन्न `level` हर जगह लागू होता है। डायग्राम के अंदर टोकन लेबल असली टूल और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -105,7 +105,7 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 
 ## मूल्यांकन
 
-![dsh-meta-analysis बेंचमार्क: 20 फ़्रोज़न सिंथेटिक मेटा-विश्लेषण केसों पर एक असली रन — 20/20 केस पास, संयोजित प्रभाव के लिए अधिकतम निरपेक्ष त्रुटि 1.110e-16, Q के लिए 8.527e-14 और I² के लिए 2.220e-16](docs/assets/dsh-meta-analysis-demo.gif)
+![dsh-meta-analysis बेंचमार्क: 20 फ़्रोज़न सिंथेटिक मेटा-विश्लेषण केसों पर एक असली रन — 20/20 केस पास, संयोजित प्रभाव के लिए अधिकतम निरपेक्ष त्रुटि 1.110e-16, Q के लिए 8.527e-14 और I² के लिए 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न फ़िक्सचरों पर बेंचमार्क एडाप्टर का असली stdout (कोई नेटवर्क नहीं; 2026-11-21 को दोबारा चलाया गया)। अपेक्षित मान जनरेटर का स्वतंत्र बंद-रूप हैं, प्लगइन का आउटपुट नहीं।*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-hero-en-dark.webp">
-  <img src="docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: tres estudios A 0,2, B 0,4 y C 0,6 con SE 0,1 agrupados en un efecto fijo de 0,400 (SE 0,0577) y un efecto aleatorio de DerSimonian–Laird de 0,400 (SE 0,1155), con Q = 8, I² = 75,0 % y τ² = 0,030 marcados warn; a la derecha, las tres advertencias reales y las tres filas del forest plot, debajo la puerta de Egger en k = 3 < 10 y la nota de que la aritmética se puede comprobar a mano">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: tres estudios A 0,2, B 0,4 y C 0,6 con SE 0,1 agrupados en un efecto fijo de 0,400 (SE 0,0577) y un efecto aleatorio de DerSimonian–Laird de 0,400 (SE 0,1155), con Q = 8, I² = 75,0 % y τ² = 0,030 marcados warn; a la derecha, las tres advertencias reales y las tres filas del forest plot, debajo la puerta de Egger en k = 3 < 10 y la nota de que la aritmética se puede comprobar a mano">
 </picture>
 
 # dsh-meta-analysis
@@ -29,8 +29,8 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis estructura: los estudios de una misma escala de análisis pasan por la agrupación de efectos fijos y de efectos aleatorios de DerSimonian–Laird, producen Q / df / pQ / I² / τ² y las filas del forest plot, y se renderizan como markdown, SARIF 2.1.0 y datos de forest plot; Egger solo se ejecuta con k ≥ 10 y es una ayuda de cribado, no una prueba de sesgo de publicación">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis estructura: los estudios de una misma escala de análisis pasan por la agrupación de efectos fijos y de efectos aleatorios de DerSimonian–Laird, producen Q / df / pQ / I² / τ² y las filas del forest plot, y se renderizan como markdown, SARIF 2.1.0 y datos de forest plot; Egger solo se ejecuta con k ≥ 10 y es una ayuda de cribado, no una prueba de sesgo de publicación">
 </picture>
 
 *Estructura: entrada → agrupación → informe; `result`, `markdown` y `sarif` son las salidas, y un `level` distinto de 0.95 se respeta en todo. Las etiquetas de token dentro del diagrama son los nombres reales de las herramientas y de los campos, así que la misma imagen sirve para los cinco idiomas.*
@@ -105,7 +105,7 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 
 ## Evaluación
 
-![dsh-meta-analysis benchmark: una ejecución real sobre el conjunto congelado de 20 casos sintéticos de meta-análisis — 20/20 casos pasan, con error absoluto máximo 1.110e-16 para el efecto agrupado, 8.527e-14 para Q y 2.220e-16 para I²](docs/assets/dsh-meta-analysis-demo.gif)
+![dsh-meta-analysis benchmark: una ejecución real sobre el conjunto congelado de 20 casos sintéticos de meta-análisis — 20/20 casos pasan, con error absoluto máximo 1.110e-16 para el efecto agrupado, 8.527e-14 para Q y 2.220e-16 para I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *Animado: la stdout real del adaptador del benchmark sobre los fixtures congelados (sin red; reejecutado el 2026-11-21). Los valores esperados son la forma cerrada independiente del generador, no la salida del plugin.*
 

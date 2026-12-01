@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-hero-en-dark.webp">
-  <img src="docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: three studies A 0.2, B 0.4 and C 0.6 with SE 0.1 pooled to a fixed-effect 0.400 (SE 0.0577) and a DerSimonian–Laird random-effect 0.400 (SE 0.1155), with Q = 8, I² = 75.0% and τ² = 0.030 flagged warn; on the right the three real warnings and the three forest rows, below the Egger gate at k = 3 < 10 and the note that the arithmetic is checkable by hand">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: three studies A 0.2, B 0.4 and C 0.6 with SE 0.1 pooled to a fixed-effect 0.400 (SE 0.0577) and a DerSimonian–Laird random-effect 0.400 (SE 0.1155), with Q = 8, I² = 75.0% and τ² = 0.030 flagged warn; on the right the three real warnings and the three forest rows, below the Egger gate at k = 3 < 10 and the note that the arithmetic is checkable by hand">
 </picture>
 
 # dsh-meta-analysis
@@ -31,8 +31,8 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis structure: studies on one analysis scale go through fixed-effect and DerSimonian–Laird random-effects pooling, yield Q / df / pQ / I² / τ² and forest rows, and render as markdown, SARIF 2.1.0 and forest data; Egger runs only at k ≥ 10 and is a screening aid, not proof of reporting bias">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis structure: studies on one analysis scale go through fixed-effect and DerSimonian–Laird random-effects pooling, yield Q / df / pQ / I² / τ² and forest rows, and render as markdown, SARIF 2.1.0 and forest data; Egger runs only at k ≥ 10 and is a screening aid, not proof of reporting bias">
 </picture>
 
 *Structure: input → pool → report; `result`, `markdown` and `sarif` are the outputs, and a `level` other than 0.95 is honoured everywhere. The token labels inside the diagram are the real tool and field names, so the same picture serves all five languages.*
@@ -107,7 +107,7 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 
 ## Evaluation
 
-![dsh-meta-analysis benchmark: a real run over the frozen 20-case synthetic meta dataset — 20/20 cases pass, with max absolute error 1.110e-16 for the pooled effect, 8.527e-14 for Q and 2.220e-16 for I²](docs/assets/dsh-meta-analysis-demo.gif)
+![dsh-meta-analysis benchmark: a real run over the frozen 20-case synthetic meta dataset — 20/20 cases pass, with max absolute error 1.110e-16 for the pooled effect, 8.527e-14 for Q and 2.220e-16 for I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *Animated: the benchmark adapter's real stdout over the frozen fixtures (no network; re-run 2026-11-21). The expected values are the generator's independent closed form, not plugin output.*
 
