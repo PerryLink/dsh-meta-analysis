@@ -27,7 +27,6 @@
 - **`ma_report`** —— 与渲染器无关的森林图数据（效应、CI、权重百分比 + 合并行）、Markdown、SARIF 2.1.0。
 - **Egger** —— 仅在 k ≥ 10 时运行：以 `θᵢ/SEᵢ` 对 `1/SEᵢ` 做 OLS；截距用于检验小样本研究效应。它被明确标为筛查辅助手段，而不是发表偏倚的证据。
 
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis 结构图：同一分析尺度上的研究输入经固定效应与 DerSimonian–Laird 随机效应合并，得到 Q / df / pQ / I² / τ² 与森林图数据，再渲染为 markdown、SARIF 2.1.0 与森林图；Egger 仅在 k ≥ 10 时运行，且只是筛查辅助手段，不是发表偏倚的证据">
@@ -82,7 +81,7 @@
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.2-rc.4`**（2026-11-18 实测）；peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| DeepSeek Harness | **`dsh-v0.2.3-alpha.4`**（2026-12-05 实测）；peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
 | Peer 依赖 | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1` |
 | 运行时依赖 | **零** |
@@ -91,7 +90,6 @@
 dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-meta-analysis
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ```
-
 
 > **家族统一 peer 说明：** 尽管本包运行时不 import，`@perrylink/dsh-research-core` 仍作为 peer 声明，以保证整个研究插件家族使用同一套安装契约。
 
@@ -108,7 +106,6 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ![dsh-meta-analysis 基准评测：20 组冻结合成元分析用例的真实运行 —— 20/20 全部通过，合并效应最大绝对误差 1.110e-16，Q 为 8.527e-14，I² 为 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *动图是基准适配器的真实 stdout（冻结用例、不联网；2026-11-21 复跑）。期望值来自生成器独立的闭式实现，不是插件输出。*
-
 
 **23 个单元测试**：特殊函数对照已知临界值（χ²(8,2)=0.9817、t(2.306,8)≈0.05、z(1.96)≈0.05、Φ⁻¹(0.975) 精确到 12 位小数）、换算（logOR+SE、d⇄r、d⇄OR、SMD、不可能输入）、合并（手工计算的固定/随机效应估计，三项研究得到 Q=8、I²=0.75、τ²=0.03）、合并与各研究 CI 按所请求置信水平计算、由 CI 推导 SE 及拒绝 SE/CI 不一致、非法模型/置信水平/研究输入、Egger 在 k=10 时的门控、异质性警告、工具 schema、格式错误报告拒绝、端到端报告、插件契约、包契约、启用/禁用挂载契约。
 

@@ -27,7 +27,6 @@
 - **`ma_report`** — dados de forest plot independentes do renderizador (efeito, CI, % de peso + linha agrupada), Markdown, SARIF 2.1.0.
 - **Egger** — apenas com k ≥ 10: MQO de θᵢ/SEᵢ sobre 1/SEᵢ; o intercepto testa efeitos de estudos pequenos. Rotulado como auxílio de triagem, não como prova de viés de publicação.
 
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis estrutura: estudos de uma mesma escala de análise passam pelo agrupamento de efeitos fixos e de efeitos aleatórios de DerSimonian–Laird, produzem Q / df / pQ / I² / τ² e as linhas do forest plot, e são renderizados como markdown, SARIF 2.1.0 e dados de forest plot; o Egger só roda com k ≥ 10 e é um auxílio de triagem, não prova de viés de publicação">
@@ -82,7 +81,7 @@ O p de cauda normal usa uma aproximação A&S 7.1.26 (~1e-7); Φ⁻¹ usa AS 241
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.2-rc.4`** (verificado em 2026-11-18); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| DeepSeek Harness | **`dsh-v0.2.3-alpha.4`** (verificado em 2026-12-05); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (testado em `24.22.1`), somente ESM |
 | Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
 | Dependências de runtime | **zero** |
@@ -91,7 +90,6 @@ O p de cauda normal usa uma aproximação A&S 7.1.26 (~1e-7); Φ⁻¹ usa AS 241
 dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-meta-analysis
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ```
-
 
 > **Nota sobre o peer comum à família:** `@perrylink/dsh-research-core` é declarado como peer por um contrato de instalação único e uniforme em toda a família de pesquisa, mesmo que este pacote não o importe em runtime.
 
@@ -108,7 +106,6 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ![dsh-meta-analysis benchmark: uma execução real sobre o conjunto congelado de 20 casos sintéticos de meta-análise — 20/20 casos passam, com erro absoluto máximo de 1.110e-16 para o efeito agrupado, 8.527e-14 para Q e 2.220e-16 para I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *Animado: a stdout real do adaptador do benchmark sobre os fixtures congelados (sem rede; reexecutado em 2026-11-21). Os valores esperados são a forma fechada independente do gerador, não a saída do plugin.*
-
 
 **23 testes unitários**: funções especiais contra valores críticos conhecidos (χ²(8,2)=0.9817, t(2.306,8)≈0.05, z(1.96)≈0.05, Φ⁻¹(0.975) com 12 casas decimais), conversões (logOR+SE, d⇄r, d⇄OR, SMD, entradas impossíveis), agrupamento (estimativas fixo/aleatório calculadas à mão, Q=8, I²=0.75, τ²=0.03 com três estudos), o nível de confiança solicitado para as CI agrupadas e por estudo, SE derivada da CI e rejeição de discordância SE/CI, modelos/níveis/estudos inválidos, o gating do Egger em k=10, avisos de heterogeneidade, esquemas de ferramentas, rejeição de relatórios malformados, relatório de ponta a ponta, contrato do plugin, contrato do pacote e contrato de montagem habilitado/desabilitado.
 

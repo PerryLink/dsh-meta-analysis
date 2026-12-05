@@ -27,7 +27,6 @@
 - **`ma_report`** — रेंडरर-निरपेक्ष forest plot डेटा (प्रभाव, CI, भार % + संयोजित पंक्ति), Markdown, SARIF 2.1.0।
 - **Egger** — केवल k ≥ 10 पर: `θᵢ/SEᵢ` का `1/SEᵢ` पर OLS; अंतःखंड छोटे-अध्ययन प्रभावों की जाँच करता है। इसे स्क्रीनिंग सहायता कहा गया है, प्रकाशन-पूर्वाग्रह का प्रमाण नहीं।
 
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-dark.svg">
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-flow-v5-light.svg" width="100%" alt="dsh-meta-analysis संरचना: एक ही विश्लेषण-पैमाने के अध्ययन निश्चित-प्रभाव और DerSimonian–Laird यादृच्छिक-प्रभाव संयोजन से गुज़रते हैं, Q / df / pQ / I² / τ² और forest plot पंक्तियाँ देते हैं, और markdown, SARIF 2.1.0 तथा forest plot डेटा के रूप में रेंडर होते हैं; Egger केवल k ≥ 10 पर चलता है और स्क्रीनिंग सहायता है, प्रकाशन-पूर्वाग्रह का प्रमाण नहीं">
@@ -82,7 +81,7 @@
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.2.2-rc.4`** (2026-11-18 को सत्यापित); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0` |
+| DeepSeek Harness | **`dsh-v0.2.3-alpha.4`** (2026-12-05 को सत्यापित); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (`24.22.1` पर परीक्षित), केवल ESM |
 | Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
 | रनटाइम निर्भरताएँ | **शून्य** |
@@ -91,7 +90,6 @@
 dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-meta-analysis
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ```
-
 
 > **पूरे परिवार के साझा peer पर नोट:** `@perrylink/dsh-research-core` को पूरे रिसर्च परिवार में एक समान इंस्टॉल अनुबंध के लिए peer घोषित किया गया है, भले ही यह पैकेज रनटाइम पर उसे इंपोर्ट न करे।
 
@@ -108,7 +106,6 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ![dsh-meta-analysis बेंचमार्क: 20 फ़्रोज़न सिंथेटिक मेटा-विश्लेषण केसों पर एक असली रन — 20/20 केस पास, संयोजित प्रभाव के लिए अधिकतम निरपेक्ष त्रुटि 1.110e-16, Q के लिए 8.527e-14 और I² के लिए 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न फ़िक्सचरों पर बेंचमार्क एडाप्टर का असली stdout (कोई नेटवर्क नहीं; 2026-11-21 को दोबारा चलाया गया)। अपेक्षित मान जनरेटर का स्वतंत्र बंद-रूप हैं, प्लगइन का आउटपुट नहीं।*
-
 
 **23 यूनिट टेस्ट**: ज्ञात क्रिटिकल मानों के विरुद्ध विशेष फ़ंक्शन (χ²(8,2)=0.9817, t(2.306,8)≈0.05, z(1.96)≈0.05, Φ⁻¹(0.975) 12 दशमलव तक), रूपांतरण (logOR+SE, d⇄r, d⇄OR, SMD, असंभव इनपुट), संयोजन (हाथ से गणना किए गए निश्चित/यादृच्छिक अनुमान, तीन अध्ययनों से Q=8, I²=0.75, τ²=0.03), संयोजित और प्रति-अध्ययन CI के लिए अनुरोधित विश्वास स्तर, CI से व्युत्पन्न SE और SE/CI असंगति की अस्वीकृति, अमान्य मॉडल/स्तर/अध्ययन, k=10 पर Egger का गेटिंग, विषमता चेतावनियाँ, टूल स्कीमा, विकृत रिपोर्ट की अस्वीकृति, एंड-टू-एंड रिपोर्ट, प्लगइन अनुबंध, पैकेज अनुबंध और सक्षम/अक्षम माउंट अनुबंध।
 
