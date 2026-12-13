@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: तीन अध्ययन A 0.2, B 0.4 और C 0.6 (प्रत्येक SE 0.1) एक निश्चित-प्रभाव 0.400 (SE 0.0577) और DerSimonian–Laird यादृच्छिक-प्रभाव 0.400 (SE 0.1155) में संयोजित, Q = 8, I² = 75.0% और τ² = 0.030 के साथ warn चिह्नित; दाईं ओर तीन वास्तविक चेतावनियाँ और forest plot की तीन पंक्तियाँ, नीचे k = 3 < 10 पर Egger का प्रवेश-द्वार और यह टिप्पणी कि अंकगणित हाथ से जाँचा जा सकता है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png" width="100%" alt="dsh-meta-analysis का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में ma_report कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>ma_report</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `test/meta.spec.ts` का तीन-अध्ययन संश्लेषित fixture है, और आउटपुट टूल द्वारा वास्तव में गणना किया गया pooling परिणाम (k=3, fixed/random effect 0.400, Q=8, I²=75.0%, τ²=0.030) तथा forest-plot डेटा तालिका है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-meta-analysis
 
-वर्तमान संस्करण `0.1.12`।
+वर्तमान संस्करण `0.1.13`।
 
 **प्रभाव आकारों को संयोजित करें — ऐसे अंकगणित से जिसे आप पंक्ति-दर-पंक्ति जाँच सकें।**
 
@@ -104,6 +103,8 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 | `level` | `0.95` | डिफ़ॉल्ट विश्वास स्तर |
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए प्रत्येक कैप्चर अपने इनपुट का स्रोत `capture.json` और बैच के `spec-<repo>.json` में `input_constructed`/`input_note` के रूप में दर्ज करता है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ![dsh-meta-analysis बेंचमार्क: 20 फ़्रोज़न सिंथेटिक मेटा-विश्लेषण केसों पर एक इलस्ट्रेटिव मॉकअप — 20/20 केस पास, संयोजित प्रभाव के लिए अधिकतम निरपेक्ष त्रुटि 1.110e-16, Q के लिए 8.527e-14 और I² के लिए 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 

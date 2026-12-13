@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: três estudos A 0,2, B 0,4 e C 0,6 com SE 0,1 agrupados em um efeito fixo de 0,400 (SE 0,0577) e um efeito aleatório de DerSimonian–Laird de 0,400 (SE 0,1155), com Q = 8, I² = 75,0 % e τ² = 0,030 marcados como warn; à direita, os três avisos reais e as três linhas do forest plot, abaixo o portão do Egger em k = 3 < 10 e a nota de que a aritmética pode ser conferida à mão">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-meta-analysis: a chamada ma_report expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real da ferramenta">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>ma_report</code> — a entrada é o fixture sintético de três estudos de `test/meta.spec.ts` do repositório, e a saída é o resultado de pooling calculado a sério pela ferramenta (k=3, efeito fixo/aleatório 0.400, Q=8, I²=75.0%, τ²=0.030) com a tabela de dados do forest plot. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-meta-analysis
 
-Versão atual `0.1.12`。
+Versão atual `0.1.13`。
 
 **Agrupe os tamanhos de efeito — com uma aritmética que você pode conferir linha por linha.**
 
@@ -104,6 +103,8 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 | `level` | `0.95` | nível de confiança padrão |
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que cada captura regista a origem da sua entrada em `input_constructed`/`input_note` no `capture.json` e no `spec-<repo>.json` do lote; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ![dsh-meta-analysis benchmark: uma mockup ilustrativo (saída real renderizada) sobre o conjunto congelado de 20 casos sintéticos de meta-análise — 20/20 casos passam, com erro absoluto máximo de 1.110e-16 para o efeito agrupado, 8.527e-14 para Q e 2.220e-16 para I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 

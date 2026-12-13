@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-zh-light.webp" width="100%" alt="dsh-meta-analysis 配图：三项研究 A 0.2、B 0.4、C 0.6（SE 均为 0.1）合并为固定效应 0.400（SE 0.0577）与 DerSimonian–Laird 随机效应 0.400（SE 0.1155），Q = 8、I² = 75.0%、τ² = 0.030 标记为 warn；右侧是三条真实警告与三行森林图数据，下方是 k = 3 < 10 时 Egger 不运行，以及“算术可手工复核”的说明">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png" width="100%" alt="dsh-meta-analysis 真实工具结果卡片：DeepSeek Harness Web UI 中 ma_report 工具调用展开后的输入参数与工具真实返回的输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>ma_report</code> 工具结果的真实渲染——输入为仓内 `test/meta.spec.ts` 的三项合成研究夹具，输出是工具真实算出的合并结果（k=3、固定/随机效应各 0.400、Q=8、I²=75.0%、τ²=0.030）与森林图数据表。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-meta-analysis
 
-当前版本 `0.1.12`。
+当前版本 `0.1.13`。
 
 **把效应量合并起来 —— 每一步算术都能逐行核对。**
 
@@ -104,6 +103,8 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 | `level` | `0.95` | 默认置信水平 |
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入来源与构造说明逐仓记在 `capture.json` 的 `input_constructed`/`input_note` 与同批 `spec-<repo>.json`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ![dsh-meta-analysis 基准评测：20 组冻结合成元分析用例的真实运行 —— 20/20 全部通过，合并效应最大绝对误差 1.110e-16，Q 为 8.527e-14，I² 为 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 

@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-hero-en-light.webp" width="100%" alt="dsh-meta-analysis: three studies A 0.2, B 0.4 and C 0.6 with SE 0.1 pooled to a fixed-effect 0.400 (SE 0.0577) and a DerSimonian–Laird random-effect 0.400 (SE 0.1155), with Q = 8, I² = 75.0% and τ² = 0.030 flagged warn; on the right the three real warnings and the three forest rows, below the Egger gate at k = 3 < 10 and the note that the arithmetic is checkable by hand">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png" width="100%" alt="dsh-meta-analysis real tool-result card: the ma_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>ma_report</code> tool result — the input is the three-study synthetic fixture from the repo's `test/meta.spec.ts`, and the output is the tool's genuinely computed pooling result (k=3, fixed/random effect 0.400, Q=8, I²=75.0%, τ²=0.030) with the forest-plot data table. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-meta-analysis
 
-当前版本 `0.1.12`。
+当前版本 `0.1.13`。
 
 **Pool the effect sizes — with arithmetic you can check line by line.**
 
@@ -104,6 +103,8 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 | `level` | `0.95` | default confidence level |
 
 ## Evaluation
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so each capture records where its input comes from under `input_constructed`/`input_note` in `capture.json` and in the batch `spec-<repo>.json`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ![dsh-meta-analysis benchmark: a real run over the frozen 20-case synthetic meta dataset — 20/20 cases pass, with max absolute error 1.110e-16 for the pooled effect, 8.527e-14 for Q and 2.220e-16 for I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 

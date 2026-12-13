@@ -1,0 +1,56 @@
+[
+  {
+    "path": "docs/assets/dsh-meta-analysis-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "dsh-meta-analysis generated hero banner (English, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-meta-analysis-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "dsh-meta-analysis generated hero banner (Chinese, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-meta-analysis-demo.gif",
+    "kind": "demo",
+    "alt": "Animated dsh-meta-analysis terminal session",
+    "caption": "Illustrative mockup: generated demo frames retained for external links.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-meta-analysis real tool-result card: the ma_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ma_report tool result from a fixture session built with the plugin's real output. Three studies A/B/C (effects 0.2/0.4/0.6, SE 0.1) are pooled on the log OR scale: fixed and random effects 0.400 (0.287…0.513 / 0.174…0.626), Q = 8, I² = 75.0%, τ² = 0.030, followed by the forest-plot data table. The same turn made a real ma_pool call. Not a mockup; the arithmetic is hand-checkable, and pooling cannot fix a biased study set or a wrong effect scale.",
+    "real": true,
+    "input_constructed": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:17:58.591Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/toolview-meta-analysis-20261213/session.v4.jsonl",
+    "session_id": "toolview-meta-analysis-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-y/scripts/capture-real-y.mjs <token-url-file> toolview-meta-analysis-20261213 ma_report docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png facts.json",
+    "input_note": "The repository ships no samples/quickstart. The tool input is the three-study pooling fixture that lives inline in the repo's own test test/meta.spec.ts (extracted verbatim; A/B/C effects 0.2/0.4/0.6, SE 0.1) and the ma_report input is the real ma_pool result. The output is the tool's genuine render() text.",
+    "selectors": {
+      "tool_card": "[data-tool=\"ma_report\"]",
+      "card_state_ok": "[data-tool=\"ma_report\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"ma_report\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 2 real tool calls (ma_pool on the three-study test fixture → ma_report on the real pool result); the capture expands the [data-tool=\"ma_report\"] card",
+      "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+      "card innerText contains \"ma_report\" and the real pooled result object (k 3, model \"both\", level 0.95)",
+      "output is the tool's real render() text starting \"# Meta-analysis\", with \"**Studies:** 3 · **Model:** both · **Measure:** log OR\", the fixed/random pooled rows (0.4, 0.287 … 0.513 / 0.174 … 0.626) and \"**Heterogeneity:** Q = 8 (df 2, p = 0.018), I² = 75.0%, τ² = 0.03\"",
+      "the same fixture session contains the real ma_pool output \"ma_pool: k=3, pooled 0.400 (0.174…0.626), I²=75.0%, τ²=0.030\"",
+      "input construction recorded: the study set is the repo's own inline test fixture test/meta.spec.ts (hand-checkable arithmetic); no network",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "a772f23341b5d7ff8cec9ad525da8b38da9d29eaba84bd81976ba828222ac1c3",
+    "image_bytes": 111865
+  }
+]
