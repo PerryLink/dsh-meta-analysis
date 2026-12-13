@@ -7,6 +7,8 @@
 
 # dsh-meta-analysis
 
+Versión actual `0.1.12`。
+
 **Agrupa los tamaños de efecto — con una aritmética que puedes comprobar línea por línea.**
 
 *Conversión de tamaños de efecto con fórmulas con nombre, agrupación de efectos fijos y aleatorios de DerSimonian–Laird, Q / I² / τ², datos de forest plot, Markdown + SARIF y una prueba de Egger ligera que se niega a ejecutarse con menos de diez estudios.*

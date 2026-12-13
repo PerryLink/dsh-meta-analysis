@@ -7,7 +7,7 @@
 
 # dsh-meta-analysis
 
-当前版本 `0.1.10`。
+当前版本 `0.1.12`。
 
 **Pool the effect sizes — with arithmetic you can check line by line.**
 

@@ -11,6 +11,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Docs: removed a duplicated compatibility section and a reference to a non-existent `docs/compatibility.md` (five-language parity).
+- Docs: sync the five-language README version lines with `package.json` (0.1.12); `README.md` still said 0.1.10 and the four translations had no version line.
 
 ## [0.1.11] - 2026-12-13
 
