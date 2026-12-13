@@ -103,7 +103,7 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 
 ## Avaliação
 
-![dsh-meta-analysis benchmark: uma execução real sobre o conjunto congelado de 20 casos sintéticos de meta-análise — 20/20 casos passam, com erro absoluto máximo de 1.110e-16 para o efeito agrupado, 8.527e-14 para Q e 2.220e-16 para I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
+![dsh-meta-analysis benchmark: uma mockup ilustrativo (saída real renderizada) sobre o conjunto congelado de 20 casos sintéticos de meta-análise — 20/20 casos passam, com erro absoluto máximo de 1.110e-16 para o efeito agrupado, 8.527e-14 para Q e 2.220e-16 para I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *Animado: a stdout real do adaptador do benchmark sobre os fixtures congelados (sem rede; reexecutado em 2026-11-21). Os valores esperados são a forma fechada independente do gerador, não a saída do plugin.*
 

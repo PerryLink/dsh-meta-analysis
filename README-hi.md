@@ -103,7 +103,7 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 
 ## मूल्यांकन
 
-![dsh-meta-analysis बेंचमार्क: 20 फ़्रोज़न सिंथेटिक मेटा-विश्लेषण केसों पर एक असली रन — 20/20 केस पास, संयोजित प्रभाव के लिए अधिकतम निरपेक्ष त्रुटि 1.110e-16, Q के लिए 8.527e-14 और I² के लिए 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
+![dsh-meta-analysis बेंचमार्क: 20 फ़्रोज़न सिंथेटिक मेटा-विश्लेषण केसों पर एक इलस्ट्रेटिव मॉकअप — 20/20 केस पास, संयोजित प्रभाव के लिए अधिकतम निरपेक्ष त्रुटि 1.110e-16, Q के लिए 8.527e-14 और I² के लिए 2.220e-16](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
 
 *एनिमेटेड: फ़्रोज़न फ़िक्सचरों पर बेंचमार्क एडाप्टर का असली stdout (कोई नेटवर्क नहीं; 2026-11-21 को दोबारा चलाया गया)। अपेक्षित मान जनरेटर का स्वतंत्र बंद-रूप हैं, प्लगइन का आउटपुट नहीं।*
 

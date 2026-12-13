@@ -7,7 +7,7 @@
 
 # dsh-meta-analysis
 
-当前版本 `0.1.9`。
+当前版本 `0.1.10`。
 
 **Pool the effect sizes — with arithmetic you can check line by line.**
 
@@ -106,6 +106,8 @@ dsh --profile <name> --dump-config | grep dsh-meta-analysis
 ## Evaluation
 
 ![dsh-meta-analysis benchmark: a real run over the frozen 20-case synthetic meta dataset — 20/20 cases pass, with max absolute error 1.110e-16 for the pooled effect, 8.527e-14 for Q and 2.220e-16 for I²](https://raw.githubusercontent.com/PerryLink/dsh-meta-analysis/main/docs/assets/dsh-meta-analysis-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the benchmark adapter's real stdout over the frozen fixtures (no network; re-run 2026-11-21). The expected values are the generator's independent closed form, not plugin output.*
 
