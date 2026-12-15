@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.15] - 2026-12-15
+
+### Fixed
+
+- Align release commit with the corrected 0.1.14 changelog; no functional changes.
+
 ## [0.1.14] - 2026-12-15
 
 ### Fixed
