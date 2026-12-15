@@ -6,7 +6,7 @@
 
 # dsh-meta-analysis
 
-Versão atual `0.1.13`。
+Versão atual `0.1.14`。
 
 **Agrupe os tamanhos de efeito — com uma aritmética que você pode conferir linha por linha.**
 
@@ -82,9 +82,9 @@ O p de cauda normal usa uma aproximação A&S 7.1.26 (~1e-7); Φ⁻¹ usa AS 241
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12); peer `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (testado em `24.22.1`), somente ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
 | Dependências de runtime | **zero** |
 
 ```sh

@@ -67,6 +67,16 @@ describe('tools', () => {
     expect(bad.error.code).toBe('INVALID_INPUT')
     const notAnObject = (await makeMaReportTool().execute({ result: 42 }, EXEC)) as { ok: false; error: { code: string } }
     expect(notAnObject.error.code).toBe('INVALID_INPUT')
+    const pooled = (await makeMaPoolTool(CONFIG).execute(
+      { studies: [{ label: 'A', effect: 0.2, se: 0.1 }, { label: 'B', effect: 0.4, se: 0.1 }, { label: 'C', effect: 0.6, se: 0.1 }] },
+      EXEC,
+    )) as { ok: true; result: PoolResult }
+    const badEgger = (await makeMaReportTool().execute(
+      { result: { ...pooled.result, egger: {} } },
+      EXEC,
+    )) as { ok: false; error: { code: string } }
+    expect(badEgger.ok).toBe(false)
+    expect(badEgger.error.code).toBe('INVALID_INPUT')
   })
 })
 

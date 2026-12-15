@@ -51,8 +51,16 @@ function isPoolResult(value: unknown): value is PoolResult {
   if (!finite(result.k) || !finite(result.Q) || !finite(result.df) || !finite(result.pQ) || !finite(result.I2) || !finite(result.tau2)) return false
   if (!Array.isArray(result.studies) || result.studies.length < 2 || !result.studies.every(isStudy)) return false
   if (!Array.isArray(result.warnings) || !result.warnings.every(warning => typeof warning === 'string')) return false
+  if (result.level !== undefined && (!finite(result.level) || result.level <= 0 || result.level >= 1)) return false
   if (result.fixed !== undefined && !isEstimate(result.fixed)) return false
   if (result.random !== undefined && !isEstimate(result.random)) return false
+  if (result.egger !== undefined) {
+    const egger = result.egger as Partial<{ intercept: number; se: number; t: number; p: number; df: number }>
+    if (
+      typeof egger !== 'object' || egger === null
+      || !finite(egger.intercept) || !finite(egger.se) || !finite(egger.t) || !finite(egger.p) || !finite(egger.df)
+    ) return false
+  }
   if (result.model !== 'random' && result.fixed === undefined) return false
   if (result.model !== 'fixed' && result.random === undefined) return false
   return true

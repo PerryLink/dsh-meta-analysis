@@ -78,7 +78,10 @@ export function renderPoolMarkdown(result: PoolResult, measure = 'effect'): stri
   lines.push('')
   lines.push(`| Study | Effect | ${ci} | Weight |`)
   lines.push('|---|---:|---|---:|')
-  for (const study of result.studies) lines.push(`| ${study.label} | ${f(study.effect)} | ${f(study.ciLow)} … ${f(study.ciHigh)} | ${(study.weightFixedPct).toFixed(1)}% |`)
+  for (const study of result.studies) {
+    const weightPct = result.model !== 'fixed' && study.weightRandomPct !== undefined ? study.weightRandomPct : study.weightFixedPct
+    lines.push(`| ${study.label} | ${f(study.effect)} | ${f(study.ciLow)} … ${f(study.ciHigh)} | ${weightPct.toFixed(1)}% |`)
+  }
   lines.push('')
   if (result.warnings.length > 0) {
     lines.push('## Warnings')

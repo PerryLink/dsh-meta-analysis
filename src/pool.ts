@@ -123,7 +123,7 @@ function resolveStudy(study: StudyInput, zCritical: number): { se: number; varia
 }
 
 /** OLS Egger test. */
-function egger(studies: readonly StudyResult[]): EggerResult {
+function egger(studies: readonly StudyResult[]): EggerResult | undefined {
   const points = studies.map(study => ({ x: 1 / study.se, y: study.effect / study.se }))
   const n = points.length
   const meanX = points.reduce((sum, point) => sum + point.x, 0) / n
@@ -134,7 +134,8 @@ function egger(studies: readonly StudyResult[]): EggerResult {
     sxx += (point.x - meanX) ** 2
     sxy += (point.x - meanX) * (point.y - meanY)
   }
-  const slope = sxx === 0 ? 0 : sxy / sxx
+  if (sxx === 0) return undefined
+  const slope = sxy / sxx
   const intercept = meanY - slope * meanX
   let sse = 0
   for (const point of points) sse += (point.y - (intercept + slope * point.x)) ** 2
@@ -230,6 +231,9 @@ export function pool(studies: readonly StudyInput[], options: PoolOptions = {}):
   }
   if (resolved.length >= 10) {
     const test = egger(studyResults)
+    if (test === undefined) {
+      return { ...result, warnings: [...warnings, 'Egger was not run: every study has the same standard error, so the regression is not estimable'] }
+    }
     return { ...result, egger: test, warnings: [...warnings, 'Egger intercept is a screening aid for small-study effects, not proof of reporting bias'] }
   }
   return { ...result, warnings: [...warnings, `Egger was not run: k = ${resolved.length} < 10`] }

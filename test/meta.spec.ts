@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { convert, seFromCi } from '../src/effects.ts'
 import { chiSquareCdf, normalQuantile, tTwoSidedP, zTwoSidedP } from '../src/math.ts'
 import { pool } from '../src/pool.ts'
+import { renderPoolMarkdown } from '../src/report.ts'
 
 describe('special functions', () => {
   it('computes the chi-square CDF', () => {
@@ -130,6 +131,28 @@ describe('pooling', () => {
     expect(result.egger!.df).toBe(8)
     expect(result.egger!.p).toBeGreaterThanOrEqual(0)
     expect(result.egger!.p).toBeLessThanOrEqual(1)
+  })
+
+  it('does not invent an Egger p-value when every study has the same SE', () => {
+    const many = Array.from({ length: 10 }, (_, index) => ({ label: `S${index}`, effect: 0.1 * (index + 1), se: 0.2 }))
+    const result = pool(many)
+    expect(result.egger).toBeUndefined()
+    expect(result.warnings.join(' ')).toContain('Egger was not run')
+  })
+
+  it('reports random-effects weights in the Markdown study table', () => {
+    const result = pool(
+      [
+        { label: 'A', effect: 0.1, se: 0.1 },
+        { label: 'B', effect: 0.9, se: 0.2 },
+        { label: 'C', effect: 0.3, se: 0.3 },
+      ],
+      { model: 'random' },
+    )
+    const row = renderPoolMarkdown(result).split('\n').find((line) => line.startsWith('| A |')) ?? ''
+    expect(result.studies[0]!.weightRandomPct).not.toBeCloseTo(result.studies[0]!.weightFixedPct, 0)
+    expect(row).toContain(`${result.studies[0]!.weightRandomPct!.toFixed(1)}%`)
+    expect(row).not.toContain(`${result.studies[0]!.weightFixedPct.toFixed(1)}%`)
   })
 
   it('rejects invalid study sets', () => {
