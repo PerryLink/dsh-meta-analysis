@@ -6,7 +6,7 @@
 
 # dsh-meta-analysis
 
-Versão atual `0.1.17`。
+Versão atual `0.1.18`。
 
 **Agrupe os tamanhos de efeito — com uma aritmética que você pode conferir linha por linha.**
 
