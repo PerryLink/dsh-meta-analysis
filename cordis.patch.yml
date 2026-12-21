@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Everything is local arithmetic; no network, no store.
 - insert:
-    - id: dsh-meta-analysis
+    - id: perrylink-meta-analysis
       name: dsh-meta-analysis
       config:
         enabled: true
