@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Meta-analysis",
-    "description": "Pool the effect sizes — with arithmetic you can check line by line."
+    "title": "Meta-Analysis Arithmetic",
+    "description": "Local meta-analysis arithmetic for DeepSeek Harness: effect-size conversion, fixed and DerSimonian-Laird random-effects pooling, Q/I²/τ² heterogeneity, forest-plot data, and Egger screening.",
+    "detail": "Provides three pure-arithmetic tools (ma_pool, ma_convert, ma_report) with named formulas for OR/RR/d/r/SMD conversions, inverse-variance pooling, renderer-agnostic forest-plot data, Markdown and SARIF 2.1.0 reports, plus light Egger screening when k >= 10."
   }
 }

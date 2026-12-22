@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-meta-analysis-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-meta-analysis generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-meta-analysis-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-meta-analysis generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-meta-analysis-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-meta-analysis terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-meta-analysis-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-meta-analysis real tool-result card: the ma_report call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ma_report tool result from a fixture session built with the plugin's real output. Three studies A/B/C (effects 0.2/0.4/0.6, SE 0.1) are pooled on the log OR scale: fixed and random effects 0.400 (0.287…0.513 / 0.174…0.626), Q = 8, I² = 75.0%, τ² = 0.030, followed by the forest-plot data table. The same turn made a real ma_pool call. Not a mockup; the arithmetic is hand-checkable, and pooling cannot fix a biased study set or a wrong effect scale.",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the ma_report tool result from a fixture session built with the plugin's real output. Three studies A/B/C (effects 0.2/0.4/0.6, SE 0.1) are pooled on the log OR scale: fixed and random effects 0.400 (0.287…0.513 / 0.174…0.626), Q = 8, I² = 75.0%, τ² = 0.030, followed by the forest-plot data table. The same turn made a real ma_pool call.",
     "real": true,
     "input_constructed": true,
     "dsh_version": "dsh-v0.3.0-rc.1",

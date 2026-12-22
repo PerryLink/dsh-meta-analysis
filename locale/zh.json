@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "元分析算术",
-    "description": "把效应量合并起来——每一步算术都能逐行核对。效应量换算、固定效应与 DerSimonian–Laird 随机效应合并、Q / I² / τ²、森林图数据与轻量 Egger 检验。"
+    "description": "面向 DeepSeek Harness 的本地元分析算术插件：效应量换算、固定与 DerSimonian–Laird 随机效应合并、异质性指标 Q/I²/τ²、森林图数据与 Egger 筛查。",
+    "detail": "提供 ma_pool、ma_convert 与 ma_report 三个纯算术工具，支持 OR/RR/d/r/SMD 与置信区间反推标准误，输出森林图数据、Markdown 报告与 SARIF 2.1.0，并在 k ≥ 10 时附带轻量 Egger 小样本效应筛查。"
   }
 }
