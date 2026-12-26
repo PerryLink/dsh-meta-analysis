@@ -25,6 +25,8 @@ Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Peer
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-meta-analysis
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-meta-analysis
 ```
 
 एजेंट से `ma_convert`, `ma_pool`, और `ma_report` का उपयोग करके प्रभाव आकार परिवर्तित करने या एक सामान्य स्केल पर अध्ययन पंक्तियों को पूल करने के लिए कहें।

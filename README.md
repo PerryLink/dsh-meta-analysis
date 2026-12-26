@@ -24,10 +24,13 @@ Install the plugin alongside the shared research core peer:
 
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-meta-analysis
+# macOS / Linux
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-meta-analysis
 ```
 
-Ask the agent to convert effect sizes or pool study rows on a common scale using `ma_convert`, `ma_pool`, and `ma_report`.
+Try a first prompt in chat: `Use ma_pool on these study effects and SEs under both fixed and random models, then render a Markdown summary with ma_report` (or convert scales first with `ma_convert`).
 
 ## Core Capabilities
 

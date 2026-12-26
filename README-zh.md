@@ -24,10 +24,13 @@
 
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-meta-analysis
+# macOS / Linux
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-meta-analysis
 ```
 
-随后可在对话中调用 `ma_convert`、`ma_pool` 与 `ma_report` 完成效应量换算、合并计算与报告输出。
+安装后在对话中直接试一句：`用 ma_pool 对这组研究的效应量与标准误同时计算固定效应和随机效应合并值，再用 ma_report 生成 Markdown 摘要`（不同尺度可先用 `ma_convert` 换算）。
 
 ## 核心能力
 

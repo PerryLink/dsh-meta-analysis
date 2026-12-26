@@ -25,6 +25,8 @@ Instala el complemento junto con el peer compartido del núcleo de investigació
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-meta-analysis
 dsh --profile <name> --dump-config | grep dsh-meta-analysis
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-meta-analysis
 ```
 
 Pide al agente que convierta tamaños de efecto o combine filas de estudios en una escala común mediante `ma_convert`, `ma_pool` y `ma_report`.
