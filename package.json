@@ -1,6 +1,6 @@
 {
   "name": "dsh-meta-analysis",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "Local meta-analysis arithmetic for DeepSeek Harness: effect-size conversions (OR/RR/d/r/SMD and SE from CI), fixed- and DerSimonian-Laird random-effects pooling (Q, I2, tau2), forest-plot data, Egger screening (k>=10), and Markdown/SARIF reports.",
   "author": "PerryLink contributors",
   "repository": {
