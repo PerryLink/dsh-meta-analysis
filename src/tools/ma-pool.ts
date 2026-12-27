@@ -33,6 +33,7 @@ export function makeMaPoolTool(config: ResolvedConfig) {
       '',
       'The arithmetic is reproducible from the inputs; it cannot correct a biased study set or a wrong effect scale.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       studies: { type: 'json', required: true, description: '[{label, effect, se?, ciLow?, ciHigh?}] on one analysis scale.' },
       model: { type: 'string', enum: ['fixed', 'random', 'both'], description: 'Pooling model (default from config).' },
@@ -52,7 +53,8 @@ export function makeMaPoolTool(config: ResolvedConfig) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'ma_pool aborted' } }
       const request = args as { studies?: StudyInput[]; model?: 'fixed' | 'random' | 'both'; level?: number }
       try {
         const result = pool(request.studies ?? [], { model: request.model ?? config.model, level: request.level ?? config.level })

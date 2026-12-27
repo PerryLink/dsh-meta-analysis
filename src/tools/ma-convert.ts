@@ -29,6 +29,7 @@ export function makeMaConvertTool() {
       '',
       'Supported: OR⇄logOR, RR⇄logRR (with SE from a CI), d⇄r (equal groups), d⇄OR (logistic approximation), SMD from two means, and SE from a confidence interval. Every result names the formula and any approximation it relies on.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       conversion: {
         type: 'string',
@@ -55,7 +56,8 @@ export function makeMaConvertTool() {
         return [{ type: 'text', text: `ma_convert: ${result.result.value}${result.result.se === undefined ? '' : ` (SE ${result.result.se})`} via ${result.result.formula}` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'ma_convert aborted' } }
       const request = args as Parameters<typeof convert>[0]
       try {
         return { ok: true as const, result: convert(request) as never }

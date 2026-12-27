@@ -78,6 +78,7 @@ export function makeMaReportTool() {
       '',
       'The forest data is renderer-agnostic (rows with effect, CI and weight percentage plus the pooled row), so the host can draw it; the Markdown report includes the pooled estimates, heterogeneity, Egger and every warning. The confidence level is the one recorded in the ma_pool result.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       result: { type: 'json', required: true, description: 'The `result` from ma_pool.' },
       measure: { type: 'string', description: 'Effect measure label (e.g. "log OR").' },
@@ -90,7 +91,8 @@ export function makeMaReportTool() {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'ma_report aborted' } }
       const request = args as { result?: unknown; measure?: string }
       if (!isPoolResult(request.result)) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass the result object from ma_pool' } }
