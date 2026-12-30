@@ -13,6 +13,7 @@ import { Config, resolveConfig, type Config as ConfigShape } from './config.ts'
 import { makeMaConvertTool } from './tools/ma-convert.ts'
 import { makeMaPoolTool } from './tools/ma-pool.ts'
 import { makeMaReportTool } from './tools/ma-report.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'meta-analysis'
@@ -41,8 +42,7 @@ export { makeMaReportTool } from './tools/ma-report.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
-  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('meta-analysis')
   if (!resolved.enabled) {
